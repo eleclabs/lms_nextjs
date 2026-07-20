@@ -14,9 +14,9 @@ export async function createLesson(data){
 
         const createdLesson = await create({title,slug,order});
 
-        const module = await Module.findById(moduleId);
-        module.lessonIds.push(createdLesson._id);
-        module.save();
+        const courseModule = await Module.findById(moduleId);
+        courseModule.lessonIds.push(createdLesson._id);
+        courseModule.save();
 
         return createdLesson;
         
@@ -59,10 +59,10 @@ export async function changeLessonPublishState(lessonId) {
 
 export async function deleteLesson(lessonId, moduleId){
     try {
-        const module = await Module.findById(moduleId);
-        module.lessonIds.pull(new mongoose.Types.ObjectId(lessonId));
+        const courseModule = await Module.findById(moduleId);
+        courseModule.lessonIds.pull(new mongoose.Types.ObjectId(lessonId));
         await Lesson.findByIdAndDelete(lessonId);
-        module.save();
+        courseModule.save();
     } catch (err) {
         throw new Error(err);
     }

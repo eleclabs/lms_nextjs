@@ -47,9 +47,9 @@ export async function updateModule(moduleId, data) {
 
 
 export async function changeModulePublishState(moduleId) {
-    const module = await Module.findById(moduleId);
+    const courseModule = await Module.findById(moduleId);
     try {
-        const res = await Module.findByIdAndUpdate(moduleId, {active: !module.active},{lean:true});
+        const res = await Module.findByIdAndUpdate(moduleId, {active: !courseModule.active},{lean:true});
         return res.active
 
     } catch (error) {

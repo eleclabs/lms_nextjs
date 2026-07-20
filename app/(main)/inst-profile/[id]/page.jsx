@@ -67,7 +67,7 @@ const InstructorProfile = async ({ params: {id} }) => {
               </div>
             </div>
             <p className="text-gray-600 text-xs leading-[1.8] text-justify">
-            Hi! I'm Kazi Ariyan. I'm a web developer with a serious love for teaching I am a founder of easy Learning and a passionate Web Developer, Programmer & Instructor. 
+            Hi! I&apos;m Kazi Ariyan. I&apos;m a web developer with a serious love for teaching I am a founder of easy Learning and a passionate Web Developer, Programmer & Instructor. 
 <br/>
 I am working online for the last 9 years and have created several successful websites running on the internet. I try to create a project-based course that helps you to learn professionally and make you fell as a complete developer. easy learning exists to help you succeed in life.  
  

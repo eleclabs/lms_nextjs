@@ -18,8 +18,8 @@ import { ModuleActions } from "./_components/module-action";
 
 const Module = async ({ params:{courseId, moduleId} }) => {
 
-  const module = await getModule(moduleId);
-  const sanitizedModule = sanitizeData(module);
+  const courseModule = await getModule(moduleId);
+  const sanitizedModule = sanitizeData(courseModule);
 
   //console.log(module); 
    
@@ -38,7 +38,7 @@ const Module = async ({ params:{courseId, moduleId} }) => {
     );
   }
   
-   const rawlessons = await replaceMongoIdInArray(module?.lessonIds).sort((a,b) => a.order - b.order);
+   const rawlessons = await replaceMongoIdInArray(courseModule?.lessonIds).sort((a,b) => a.order - b.order);
   
    const lessons = sanitizeData(rawlessons);
 
@@ -46,7 +46,7 @@ const Module = async ({ params:{courseId, moduleId} }) => {
     <>
 
     {
-      !module?.active && ( <AlertBanner
+      !courseModule?.active && ( <AlertBanner
         label="This module is unpublished. It will not be visible in the course."
         variant="warning"
       />
@@ -75,7 +75,7 @@ const Module = async ({ params:{courseId, moduleId} }) => {
                 <IconBadge icon={LayoutDashboard} />
                 <h2 className="text-xl">Customize Your module</h2>
               </div>
-              <ModuleTitleForm initialData={{title: module.title }} courseId={courseId} chapterId={moduleId} />
+              <ModuleTitleForm initialData={{title: courseModule.title }} courseId={courseId} chapterId={moduleId} />
             </div>
             <div>
               <div className="flex items-center gap-x-2">
