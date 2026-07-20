@@ -1,5 +1,6 @@
 'use server'
 import { signIn } from "@/auth" 
+import { AuthError } from "next-auth";
 
 export async function ceredntialLogin(formData){
     try {
@@ -8,8 +9,13 @@ export async function ceredntialLogin(formData){
             password: formData.get("password"),
             redirect:false
         })
-        return response;
+        return response ?? { success: true };
     } catch (error) {
-        throw new Error(error);
+        if (error instanceof AuthError) {
+            return { error: "Invalid email or password" };
+        }
+
+        console.error(error);
+        return { error: "Unable to login. Please try again." };
     }
 }
