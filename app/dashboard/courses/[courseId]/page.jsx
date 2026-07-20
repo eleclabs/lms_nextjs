@@ -20,6 +20,8 @@ import { getCategories } from "@/queries/categories";
 import { replaceMongoIdInArray } from "@/lib/convertData";
 import { ObjectId } from "mongoose";
 import { getAllQuizSets } from "@/queries/quizzes";
+
+export const dynamic = "force-dynamic";
  
 const EditCourse = async ({ params: {courseId} }) => {
  

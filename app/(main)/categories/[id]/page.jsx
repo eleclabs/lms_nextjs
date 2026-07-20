@@ -3,6 +3,8 @@
 import { getCategoryById, getCourseList, getCoursesByCategory } from "@/queries/courses"; 
 import CourseCard from "../../courses/_components/CourseCard";
 
+export const dynamic = "force-dynamic";
+
  
 const CoursesCatgoryPage = async ({ params: {id} }) => {
     

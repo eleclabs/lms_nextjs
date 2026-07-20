@@ -8,6 +8,8 @@ import { getUserByEmail } from "@/queries/users";
 import { CircleCheck } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+
+export const dynamic = "force-dynamic";
  
 const Success = async ({ searchParams : {session_id, courseId} }) => {
 

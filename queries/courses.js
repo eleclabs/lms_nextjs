@@ -10,8 +10,10 @@ import { Lesson } from "@/model/lesson.model";
 import { Quizset } from "@/model/quizset-model";
 import { Quiz } from "@/model/quizzes-model";
 import mongoose from "mongoose";
+import { dbConnect } from "@/service/mongo";
 
 export async function getCourseList() {
+    await dbConnect();
     const courses = await Course.find({active:true}).select(["title","subtitle","thumbnail","modules","price","category","instructor"]).populate({
         path: "category",
         model: Category
@@ -30,6 +32,7 @@ export async function getCourseList() {
 
 
 export async function getCourseDetails(id) {
+    await dbConnect();
     const course = await Course.findById(id)
     .populate({
         path: "category",
@@ -76,6 +79,7 @@ function groupBy(array, keyFn){
 
 
 export async function getCourseDetailsByInstructor(instructorId,expand){
+    await dbConnect();
     const publishCourses = await Course.find({instructor: instructorId, active:true })
     .populate({path: "category", model: Category })
     .populate({path: "testimonials", model: Testimonial })
@@ -157,6 +161,7 @@ export async function getCourseDetailsByInstructor(instructorId,expand){
 
 export async function create(courseData) {
     try {
+        await dbConnect();
         const course = await Course.create(courseData);
         return JSON.parse(JSON.stringify(course));
     } catch (error) {
@@ -168,6 +173,7 @@ export async function create(courseData) {
 export async function getCoursesByCategory(categoryId){
 
     try {
+        await dbConnect();
         const courses = await Course.find({ category: categoryId}).populate("category").lean();
         return courses; 
     } catch (error) {
@@ -179,6 +185,7 @@ export async function getCoursesByCategory(categoryId){
 export const getCategoryById = async (categoryId) => {
 
     try {
+        await dbConnect();
         const category = await Category.findById(categoryId);
         return category;
     } catch (error) {
@@ -190,6 +197,7 @@ export const getCategoryById = async (categoryId) => {
 export async function getRelatedCourses(currentCourseId,categoryId){
 
     try {
+        await dbConnect();
         const currentCourseObjectId = new mongoose.Types.ObjectId(currentCourseId);
         const categoryObjectId = new mongoose.Types.ObjectId(categoryId);
         // console.log("course id", currentCourseObjectId);

@@ -14,6 +14,8 @@ import Link from "next/link";
 import CourseCard from "./courses/_components/CourseCard";
 import { getCategories } from "@/queries/categories";
 
+export const dynamic = "force-dynamic";
+
 // const categories = [
 //   {
 //     id: 1,

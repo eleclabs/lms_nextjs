@@ -6,6 +6,8 @@ import { getUserByEmail } from "@/queries/users";
 import { redirect } from "next/navigation";
 formatPrice;
 
+export const dynamic = "force-dynamic";
+
 const DashboardPage = async () => {
 
   const session = await auth();

@@ -4,10 +4,12 @@ import { Module } from "@/model/module.model";
 import { Report } from "@/model/report-model";
 import mongoose from "mongoose";
 import { getCourseDetails } from "./courses";
+import { dbConnect } from "@/service/mongo";
 
 
 export async function getReport(filter){
     try {
+        await dbConnect();
         const report = await Report.findOne(filter)
         .populate({
             path: "quizAssessment",
@@ -22,6 +24,7 @@ export async function getReport(filter){
 
 export async function createWatchReport(data){
     try {
+        await dbConnect();
         let report = await Report.findOne({
             course: data.courseId,
             student: data.userId,
@@ -84,6 +87,7 @@ export async function createWatchReport(data){
 export async function createAssessmentReport(data){
 
 try {
+    await dbConnect();
     let report = await Report.findOne({ course:data.courseId, student: data.userId })
     if (!report) {
         report = await Report.create({ course:data.courseId,student: data.userId, quizAssessment: data.quizAssessment });

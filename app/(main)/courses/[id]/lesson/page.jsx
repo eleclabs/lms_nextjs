@@ -7,6 +7,8 @@ import { replaceMongoIdInArray, replaceMongoIdInObject } from "@/lib/convertData
 import { getLessonBySlug } from "@/queries/lessons";
 import { LessonVideo } from "./_components/lesson-video";
 
+export const dynamic = "force-dynamic";
+
 const Course = async ({ params: {id}, searchParams: { name,module} }) => {
 
 	const course = await getCourseDetails(id);

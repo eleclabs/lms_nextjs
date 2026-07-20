@@ -8,6 +8,8 @@ import { getUserByEmail } from "@/queries/users";
 import { getEnrollmentsForUser } from "@/queries/enrollments";
 import Link from "next/link";
 
+export const dynamic = "force-dynamic";
+
 async function EnrolledCourses() {
 
 	const session = await auth();

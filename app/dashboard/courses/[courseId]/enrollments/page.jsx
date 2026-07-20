@@ -3,6 +3,8 @@ import { columns } from "./_components/columns";
 import { DataTable } from "./_components/data-table";
 import { ENROLLMENT_DATA, getInstructorDashboardData } from "@/lib/dashboard-helper";
 import { ObjectId } from "mongoose";
+
+export const dynamic = "force-dynamic";
  
 const EnrollmentsPage = async ({ params: {courseId} }) => {
 

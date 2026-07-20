@@ -7,6 +7,8 @@ import RelatedCourses from "./_components/RelatedCourses";
 import { getCourseDetails, getRelatedCourses } from "@/queries/courses";
 import { replaceMongoIdInArray } from "@/lib/convertData";
 import MoneyBack from "@/components/money-back";
+
+export const dynamic = "force-dynamic";
  
 const SingleCoursePage = async ({ params: {id} }) => {
 

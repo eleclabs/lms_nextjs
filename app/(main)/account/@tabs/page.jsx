@@ -10,6 +10,8 @@ import ChangePassword from "../component/change-password";
 import { auth } from "@/auth";
 import { getUserByEmail } from "@/queries/users";
 
+export const dynamic = "force-dynamic";
+
 async function Profile() {
 
 	const session = await auth(); 

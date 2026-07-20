@@ -7,6 +7,8 @@ import FilterCourse from "./_components/FilterCourse";
 import { getCourseList } from "@/queries/courses";
 import CourseCard from "./_components/CourseCard";
 
+export const dynamic = "force-dynamic";
+
  
 const CoursesPage = async () => {
     
