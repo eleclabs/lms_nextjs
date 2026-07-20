@@ -6,7 +6,8 @@ import CourseCard from "../../courses/_components/CourseCard";
 export const dynamic = "force-dynamic";
 
  
-const CoursesCatgoryPage = async ({ params: {id} }) => {
+const CoursesCatgoryPage = async ({ params }) => {
+  const { id } = await params;
     
   const courses = await getCoursesByCategory(id);
   const category = await getCategoryById(id);

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { cn } from '@/lib/utils';
 import { useLockBody } from '@/hooks/use-lock-body';
 import { X } from 'lucide-react';
@@ -13,11 +13,6 @@ const MobileNav = ({items,children}) => {
     useLockBody(); 
 
     const {data:session} = useSession();
-    const [loginSession, setLoginSession] = useState(null);
-    useEffect(() => {
-        console.log("Test information");
-        setLoginSession(session);
-    },[session]);
    
 
     return (
@@ -40,7 +35,7 @@ const MobileNav = ({items,children}) => {
     } 
 </nav>
 
- {!loginSession && (
+ {!session && (
     <div className='items-center gap-3 flex lg:hidden'>
      <Link href='/login' className={cn(buttonVariants({size: "sm"}), "px-4")}>
      Login

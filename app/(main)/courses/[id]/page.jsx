@@ -10,7 +10,8 @@ import MoneyBack from "@/components/money-back";
 
 export const dynamic = "force-dynamic";
  
-const SingleCoursePage = async ({ params: {id} }) => {
+const SingleCoursePage = async ({ params }) => {
+    const { id } = await params;
 
     const course = await getCourseDetails(id);
       //console.log(course);

@@ -6,7 +6,8 @@ import { ObjectId } from "mongoose";
 
 export const dynamic = "force-dynamic";
  
-const ReviewsPage = async ({ params: {courseId} }) => {
+const ReviewsPage = async ({ params }) => {
+  const { courseId } = await params;
 
   const course = await getCourseDetails(courseId);
   const rawReviewData = await getInstructorDashboardData(REVIEW_DATA);

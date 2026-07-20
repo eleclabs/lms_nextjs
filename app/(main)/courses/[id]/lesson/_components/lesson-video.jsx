@@ -1,7 +1,7 @@
 "use client"
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import ReactPlayer from "react-player/youtube";
+import ReactPlayer from "react-player";
  
 
 export const LessonVideo = ({ courseId,lesson,module}) => {
@@ -40,7 +40,7 @@ export const LessonVideo = ({ courseId,lesson,module}) => {
             }
         }
         started && updateLessonWatch(); 
-    },[started]);
+    },[courseId, lesson.id, module, started]);
 
     useEffect(() => {
         async function updateLessonWatch(){
@@ -64,7 +64,7 @@ export const LessonVideo = ({ courseId,lesson,module}) => {
             }
         }
         ended && updateLessonWatch();  
-    },[ended]);
+    },[courseId, duration, ended, lesson.id, module, router]);
 
     function handleOnStart(){
         console.log("handleOnStart")
@@ -74,9 +74,10 @@ export const LessonVideo = ({ courseId,lesson,module}) => {
         console.log("handleOnEnded")
         setEnded(true);
     }
-    function handleOnDuration(){
-        console.log("handleOnDuration",duration)
-        setDuration(duration);
+    function handleOnDurationChange(event){
+        const nextDuration = event.currentTarget.duration;
+        console.log("handleOnDuration", nextDuration)
+        setDuration(nextDuration);
     }
     function handleOnProgress(){
         // console.log("handleOnStart") 
@@ -88,12 +89,12 @@ export const LessonVideo = ({ courseId,lesson,module}) => {
         {
             hasWindow && (
                 <ReactPlayer
-                    url={lesson.video_url}
+                    src={lesson.video_url}
                     width="100%"
                     height="470px"
                     controls={true}
                     onStart={handleOnStart}
-                    onDuration={handleOnDuration}
+                    onDurationChange={handleOnDurationChange}
                     onProgress={handleOnProgress}
                     onEnded={handleOnEnded} 
                 />

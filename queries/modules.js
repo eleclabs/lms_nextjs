@@ -4,8 +4,8 @@ import { Module } from "@/model/module.model";
 
 export async function create(mdouleData) {
     try {
-        const module = await Module.create(mdouleData);
-        return JSON.parse(JSON.stringify(module));
+        const courseModule = await Module.create(mdouleData);
+        return JSON.parse(JSON.stringify(courseModule));
     } catch (error) {
         throw new Error(error);
     }
@@ -13,12 +13,12 @@ export async function create(mdouleData) {
 
 export async function getModule(moduleId){
     try {
-        const module = await Module.findById(moduleId).
+        const courseModule = await Module.findById(moduleId).
         populate({
             path: "lessonIds",
             model: Lesson
         }).lean();
-        return replaceMongoIdInObject(module);
+        return replaceMongoIdInObject(courseModule);
     } catch (error) {
         throw new Error(error);
     }
@@ -26,8 +26,8 @@ export async function getModule(moduleId){
 
 export async function getModuleBySlug(moduleSlug) {
     try {
-        const module = await Module.findOne({slug: moduleSlug }).lean();
-        return replaceMongoIdInObject(module);
+        const courseModule = await Module.findOne({slug: moduleSlug }).lean();
+        return replaceMongoIdInObject(courseModule);
     } catch (error) {
         throw new Error(error);
     }

@@ -9,7 +9,9 @@ import { LessonVideo } from "./_components/lesson-video";
 
 export const dynamic = "force-dynamic";
 
-const Course = async ({ params: {id}, searchParams: { name,module} }) => {
+const Course = async ({ params, searchParams }) => {
+	const { id } = await params;
+	const { name, module } = await searchParams;
 
 	const course = await getCourseDetails(id);
 	const allModules = replaceMongoIdInArray(course.modules).toSorted((a,b) => a.order - b.order);

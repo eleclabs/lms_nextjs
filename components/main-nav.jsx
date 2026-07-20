@@ -15,12 +15,9 @@ import { useSession , signOut } from 'next-auth/react';
 const MainNav = ({items,children}) => {
     const {data:session} = useSession();
     const [showMobileMenu, setShowMobileMenu] = useState(false);
-    const [loginSession, setLoginSession] = useState(null);
-
     const [loggedInUser, setLoggedInUser] = useState(null);
 
     useEffect(() => { 
-        setLoginSession(session);
         async function fetchMe() {
             try {
                 const response = await fetch("/api/me");
@@ -69,7 +66,7 @@ const MainNav = ({items,children}) => {
     <nav className='flex items-center gap-3'>
         
         {
-            !loginSession && (
+            !session && (
                 <div className='items-center gap-3 hidden lg:flex'>
                 <Link href='/login' className={cn(buttonVariants({size: "sm"}), "px-4")}>
                     Login
@@ -93,7 +90,7 @@ const MainNav = ({items,children}) => {
         
        
 
-    {loginSession && (
+    {session && (
         <DropdownMenu>
         <DropdownMenuTrigger asChild>
             <div className='cursor-pointer'>

@@ -17,7 +17,8 @@ import { getQuizSetById } from "@/queries/quizzes";
 import { QuizCardActions } from "./_components/quiz-card-action";
 
  
-const EditQuizSet = async ({ params: {quizSetId} }) => {
+const EditQuizSet = async ({ params }) => {
+  const { quizSetId } = await params;
 
   const quizSet = await getQuizSetById(quizSetId);
   

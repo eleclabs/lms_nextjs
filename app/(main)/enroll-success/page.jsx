@@ -11,7 +11,8 @@ import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
  
-const Success = async ({ searchParams : {session_id, courseId} }) => {
+const Success = async ({ searchParams }) => {
+  const { session_id, courseId } = await searchParams;
 
   if (!session_id) {
     throw new Error("Please provide a vaid session id that start with cs_")

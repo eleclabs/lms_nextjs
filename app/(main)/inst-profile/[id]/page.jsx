@@ -16,7 +16,8 @@ import Link from "next/link";
 
 export const dynamic = "force-dynamic";
  
-const InstructorProfile = async ({ params: {id} }) => {
+const InstructorProfile = async ({ params }) => {
+  const { id } = await params;
 
   const courseDetailsByInstructor = await getCourseDetailsByInstructor(id.toString());
   //console.log(courseDetailsByInstructor); 

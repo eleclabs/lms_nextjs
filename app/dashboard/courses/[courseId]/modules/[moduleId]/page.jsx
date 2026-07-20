@@ -16,7 +16,8 @@ import { replaceMongoIdInArray } from "@/lib/convertData";
 import { ObjectId } from "mongoose";
 import { ModuleActions } from "./_components/module-action";
 
-const Module = async ({ params:{courseId, moduleId} }) => {
+const Module = async ({ params }) => {
+  const { courseId, moduleId } = await params;
 
   const courseModule = await getModule(moduleId);
   const sanitizedModule = sanitizeData(courseModule);
@@ -90,11 +91,6 @@ const Module = async ({ params:{courseId, moduleId} }) => {
               {/* <IconBadge icon={Video} />
               <h2 className="text-xl">Add a video</h2> */}
             </div>
-            {/* <ChapterVideoForm
-              initialData={chapter}
-              courseId={params.courseId}
-              chapterId={params.chapterId}
-            /> */}
           </div>
         </div>
       </div>

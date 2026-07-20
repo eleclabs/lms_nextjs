@@ -19,7 +19,7 @@ export const UploadDropzone = (props) => {
   const [uploadProgress, setUploadProgress] = useState(0);
 
   // upload progress utility
-  const startSimulatedProgress = () => {
+  const startSimulatedProgress = useCallback(() => {
     setUploadProgress(0);
 
     const interval = setInterval(() => {
@@ -33,7 +33,7 @@ export const UploadDropzone = (props) => {
     }, 500);
 
     return interval;
-  };
+  }, []);
 
   const onDrop = useCallback(async (acceptedFiles) => {
     // Do something with the files
@@ -51,7 +51,7 @@ export const UploadDropzone = (props) => {
     setUploadProgress(100);
     clearInterval(progressInterval);
     onUpload(acceptedFiles);
-  }, []);
+  }, [onUpload, startSimulatedProgress]);
 
   const { getRootProps, getInputProps, fileRejections } = useDropzone({
     onDrop,

@@ -23,7 +23,8 @@ import { getAllQuizSets } from "@/queries/quizzes";
 
 export const dynamic = "force-dynamic";
  
-const EditCourse = async ({ params: {courseId} }) => {
+const EditCourse = async ({ params }) => {
+  const { courseId } = await params;
  
   const course = await getCourseDetails(courseId);
   const categories = await getCategories();

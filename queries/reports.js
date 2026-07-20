@@ -45,8 +45,8 @@ export async function createWatchReport(data){
             );
         }
 
-    const module = await Module.findById(data.moduleId);
-    const lessonIdsToCheck = module.lessonIds;
+    const courseModule = await Module.findById(data.moduleId);
+    const lessonIdsToCheck = courseModule.lessonIds;
     const completedLessonsIds = report.totalCompletedLessons;
 
     const isModuleComplete = lessonIdsToCheck.every((lesson) => 
